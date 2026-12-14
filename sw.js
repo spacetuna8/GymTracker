@@ -1,5 +1,5 @@
 // Bump VERSION on every upload so phones fetch the new app.
-const VERSION = "gt-2.12";
+const VERSION = "gt-2.13";
 const CORE = ["./", "index.html", "manifest.json", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
