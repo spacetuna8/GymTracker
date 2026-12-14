@@ -9,7 +9,8 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k))))
+      // Only GymTracker's own old caches ("gt-…"): other apps on spacetuna8.github.io share this cache storage.
+      .then(keys => Promise.all(keys.filter(k => k.startsWith("gt-") && k !== VERSION).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
